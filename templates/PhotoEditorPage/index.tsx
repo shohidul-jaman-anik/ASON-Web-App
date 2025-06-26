@@ -6,7 +6,25 @@ import Question from "@/components/Question";
 import Answer from "@/components/Answer";
 import PhotoEditor from "@/components/PhotoEditor";
 
-const PhotoEditorPage = () => {
+interface ChatProps {
+    newChat?: boolean;
+    background?: string;
+    model?: string;
+    // sessionId?: string;
+    // generationMessage?: boolean;
+    // typeChat?: string;
+    // children?: React.ReactNode;
+  }
+
+const PhotoEditorPage = ({
+    newChat,
+    background,
+    model,
+    // generationMessage,
+    // typeChat,
+    // children,
+    // sessionId,
+  }: ChatProps) => {
     return (
         <Layout>
             <Chat
@@ -28,7 +46,7 @@ const PhotoEditorPage = () => {
                         height={816}
                     />
                 </Answer>
-                <Question content="Take off character’s hat and adjust to a better posture." />
+                {/* <Question content="Take off character’s hat and adjust to a better posture." />
                 <Answer content="Here you go!" message="Retouching this photo">
                     <PhotoEditor
                         src="/images/photo-3.jpg"
@@ -58,7 +76,7 @@ const PhotoEditorPage = () => {
                         width={864}
                         height={1200}
                     />
-                </Answer>
+                </Answer> */}
             </Chat>
         </Layout>
     );

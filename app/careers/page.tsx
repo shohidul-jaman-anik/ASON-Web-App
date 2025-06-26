@@ -43,10 +43,43 @@ const PartnerPage = () => {
       <FormProvider {...formMethods}>
         <form onSubmit={submitForm} className="flex gap-12 px-8">
           <div className="flex-[2] flex flex-col gap-5 max-w-xl mx-auto">
-            <FormTextField name="name" label="Full Name" />
+            {/* <FormTextField name="name" label="Full Name" />
             <FormTextField name="email" label="Email Address" />
             <FormTextField name="mobile" label="Phone Number" />
-            <FormTextarea name="message" label="Enter Message" />
+            <FormTextarea name="message" label="Enter Message" /> */}
+            <FormTextField
+                  name="name"
+                  inputProps={{
+                    label: "Full Name",
+                    variant: "bordered",
+                    labelPlacement: "inside",
+                  }}
+                />
+                <FormTextField
+                  name="email"
+                  inputProps={{
+                    label: "Email Address",
+                    labelPlacement: "inside",
+                    variant: "bordered",
+                  }}
+                />
+                <FormTextField
+                  name="mobile"
+                  inputProps={{
+                    label: "Phone Number",
+                    labelPlacement: "inside",
+                    variant: "bordered",
+                  }}
+                />
+                <FormTextarea
+                  name="message"
+                  inputProps={{
+                    label: "Enter Message",
+                    labelPlacement: "inside",
+                    variant: "bordered",
+                    size: "lg",
+                  }}
+                />
             <Button color="secondary" className="mt-4" size="lg" type="submit">
               Submit
             </Button>

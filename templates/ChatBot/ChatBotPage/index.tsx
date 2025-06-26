@@ -6,7 +6,7 @@ import Image from "@/components/Image";
 import Icon from "@/components/Icon";
 import RemoveChatBot from "./RemoveChatBot";
 import Settings from "./Settings";
-import Dashboard from "./Dashboard";
+import Dashboard from "@/components/Admins/Dashboard";
 import Embed from "./Embed";
 
 const CreateChatBotPage = () => {
@@ -77,7 +77,7 @@ const CreateChatBotPage = () => {
                     </div>
                     <div className="w-[calc(100%-20rem)] px-32 py-20 2xl:px-20 xl:px-10 lg:w-full lg:p-0">
                         {type === "settings" && <Settings />}
-                        {type === "dashboard" && <Dashboard />}
+                        {/* {type === "dashboard" && <Dashboard />} */}
                         {type === "embed" && <Embed />}
                     </div>
                 </div>

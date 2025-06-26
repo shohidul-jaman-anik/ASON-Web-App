@@ -1,5 +1,6 @@
 import { useState } from "react";
-import InputMask from "react-input-mask";
+// import InputMask from "react-input-mask";
+import InputMask from "react-input-mask-next";
 import Icon from "@/components/Icon";
 import RadioGroup from "./RadioGroup";
 import Foot from "./Foot";
@@ -48,23 +49,24 @@ const Form = ({}: FormProps) => {
         "w-full h-6 border-none bg-transparent text-base-1 outline-none placeholder:text-n-4";
 
     return (
-        <form
+        <div>
+            <form
             className="flex flex-col grow"
             action=""
             onSubmit={() => console.log("Submit")}
         >
             <div className="mb-3 p-5 rounded-2xl bg-primary-7">
-                <div className="mb-1 text-h2 text-primary-3">Pro</div>
-                <div className="text-body-1 dark:text-n-7">
+                <p className="mb-1 text-h2 text-primary-3">Pro</p>
+                <p className="text-body-1 dark:text-n-7">
                     $20.00/month/1 team member
-                </div>
+                </p>
             </div>
             <RadioGroup items={plans} value={plan} setValue={setPlan} />
             <div className="mb-3 border border-n-3 rounded-xl dark:border-n-5">
                 <div className="p-5">
-                    <div className="mb-3 text-base-2 text-n-5 dark:text-n-3">
+                    <p className="mb-3 text-base-2 text-n-5 dark:text-n-3">
                         Billing email
-                    </div>
+                    </p>
                     <div className="relative">
                         <Icon
                             className="absolute top-0 left-0 w-6 h-6 pointer-events-none fill-n-4"
@@ -81,10 +83,10 @@ const Form = ({}: FormProps) => {
                         />
                     </div>
                 </div>
-                <div className="p-5 border-t border-n-3 dark:border-n-5">
-                    <div className="mb-3 text-base-2 text-n-5 dark:text-n-3">
+                {/* <div className="p-5 border-t border-n-3 dark:border-n-5">
+                    <h6 className="mb-3 text-base-2 text-n-5 dark:text-n-3">
                         Card details
-                    </div>
+                    </h6>
                     <div className="flex md:flex-wrap">
                         <div className="relative grow md:w-full md:mb-4">
                             <Icon
@@ -123,7 +125,7 @@ const Form = ({}: FormProps) => {
                             />
                         </div>
                     </div>
-                </div>
+                </div> */}
             </div>
             <div className="flex items-center mb-8 text-small text-n-4">
                 <Icon className="w-4 h-4 mr-2 fill-color-3" name="lock" />
@@ -131,6 +133,7 @@ const Form = ({}: FormProps) => {
             </div>
             <Foot />
         </form>
+        </div>
     );
 };
 

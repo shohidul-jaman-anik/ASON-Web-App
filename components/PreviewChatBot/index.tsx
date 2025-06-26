@@ -89,7 +89,7 @@ const PreviewChatBot = ({}: PreviewChatBotProps) => {
                 <Message
                     value={message}
                     onChange={(e: any) => setMessage(e.target.value)}
-                    hideButtonAdd
+                    // hideButtonAdd
                 />
             </Modal>
         </>

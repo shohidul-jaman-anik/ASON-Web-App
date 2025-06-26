@@ -1,31 +1,66 @@
 export const price = [
     {
-        id: "free",
-        title: "Free",
+        id: "personal",
+        title: "personal",
         description: "",
         popular: false,
-        priceMonth: 0,
+        priceMonth: 10,
         priceYear: 0,
-        note: "Per user per month",
-        current: true,
-        details: [
-
-         
-        ],
+        current: false,
+        isSubscribed: false,
+        prompts: 100,
+        images: 10,
+        // details: [
+        //     "100 prompts per day",
+        //     "10 images per day",
+        // ],
     },
     {
-        id: "pro",
-        title: "Pro",
+        id: "professional",
+        title: "professional",
         description: "",
         popular: false,
-        priceMonth: 20,
+        priceMonth: 25,
         priceYear: 40,
-        note: "Per user per month",
-        current: "",
-        details: [
-
-           
-
-        ],
+        current: false,
+        isSubscribed: false,
+        prompts: 250,
+        images: 25,
+        // details: [
+        //     "250 prompts per day",
+        //     "25 images per day",
+        // ],
+    },
+    {
+        id: "business",
+        title: "business",
+        description: "",
+        popular: false,
+        priceMonth: 50,
+        priceYear: 0,
+        current: false,
+        isSubscribed: false,
+        prompts: 500,
+        images: 50,
+        // details: [
+        //     "500 prompts per day",
+        //     "50 images per day",
+        // ],
+    },
+    {
+        id: "enterprise",
+        title: "enterprise",
+        description: "",
+        popular: false,
+        priceMonth: 100,
+        priceYear: 40,
+        current: false,
+        isSubscribed: false,
+        prompts: 1000,
+        images: 100,
+        // details: [
+        //     "1000 prompts per day",
+        //     "100 images per day",
+        // ],
     },
 ];

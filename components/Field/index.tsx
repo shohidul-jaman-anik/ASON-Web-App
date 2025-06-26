@@ -34,7 +34,7 @@ const Field = ({
         <div className={`${className || ""}`}>
             <div className="">
                 {label && (
-                    <div className="flex mb-2 text-base-2 font-semibold text-n-4">
+                    <div className="flex mb-2 text-base-2 font-semibold text-n-4 dark:text-n-2">
                         {label}
                         {optional && (
                             <div className="shrink-0 ml-auto pl-5 opacity-50">
@@ -46,7 +46,7 @@ const Field = ({
                 <div className={`relative ${textarea ? "text-0" : ""}`}>
                     {textarea ? (
                         <textarea
-                            className={`w-full h-32 px-3.5 py-2.5 bg-transparent border-2 border-n-3 rounded-xl text-base-1 text-n-7 outline-none transition-colors placeholder:text-n-4/50 resize-none focus:!border-primary-5 dark:border-n-5 dark:text-n-1 ${
+                            className={`w-full h-32 px-3.5 py-2.5 bg-transparent border-3 border-n-3 rounded-xl text-base-1 text-n-7 outline-none transition-colors placeholder:text-n-4/50 focus:!border-n-2 dark:!border-n-4 dark:text-n-2 resize-none ${
                                 icon ? "pl-11" : ""
                             } ${classInput}`}
                             value={value}
@@ -57,7 +57,7 @@ const Field = ({
                     ) : (
                         <input
                             className={twMerge(
-                                `w-full h-12 px-3.5 bg-transparent border-2 border-n-3 rounded-xl text-base-1 text-n-7 outline-none transition-colors placeholder:text-n-4/50 focus:!border-primary-5 dark:border-n-5 dark:text-n-1 ${
+                                `w-full h-12 px-3.5 bg-transparent border-2 border-n-3 rounded-xl text-base-1 text-n-7 outline-none transition-colors placeholder:text-n-4/50 focus:!border-n-2 dark:!border-n-4 dark:text-n-2 ${
                                     icon ? "pl-11" : ""
                                 } ${classInput}`
                             )}

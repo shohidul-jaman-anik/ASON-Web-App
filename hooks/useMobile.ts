@@ -8,11 +8,11 @@ const useMobile = (setVisible: (value: boolean) => void, breakpoint: number = 76
       }
     };
 
-    // Initial check on mount
-    handleResize();
-
+    
     // Attach the event listener
     window.addEventListener("resize", handleResize);
+    // Initial check on mount
+    handleResize();
 
     // Cleanup on unmount
     return () => {

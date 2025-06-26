@@ -50,9 +50,8 @@ import CookiesPolicyPage from "app/cookies-policy/page";
 
 function App2() {
   return (
-    <Card>
+    <Card className="!bg-n-1 dark:!bg-n-8">
       <CardBody>
-
         <div className="flex w-full flex-col m-auto" style={{ justifyContent: "center", marginTop: 40 }}>
 
           <Tabs aria-label="Options" style={{justifyContent: "center"}}>
@@ -64,7 +63,6 @@ function App2() {
             </Tab>
             <Tab key="videos" title="Cookies">
               <CookiesPolicyPage></CookiesPolicyPage>
-
             </Tab>
           </Tabs>
 

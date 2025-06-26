@@ -5,6 +5,8 @@ const { nextui } = require("@nextui-org/react");
 
 /** @type {import('tailwindcss').Config} */
 module.exports = {
+    darkMode: 'class',
+    // darkMode: 'media',
     content: [
         "./app/**/*.{js,ts,jsx,tsx,mdx}",
         "./pages/**/*.{js,ts,jsx,tsx,mdx}",
@@ -40,14 +42,34 @@ module.exports = {
                     4: "#FFC224",
                     5: "#FF6C3E",
                 },
+                // n: {
+                //     1: "#FCFDFE",
+                //     2: "#F1F5F9",
+                //     3: "#E3E9EE",
+                //     4: "#7C878E",
+                //     5: "#393E44",
+                //     6: "#292D32",
+                //     7: "#181B1F",
+                // },
                 n: {
                     1: "#FCFDFE",
                     2: "#F1F5F9",
                     3: "#E3E9EE",
                     4: "#7C878E",
                     5: "#393E44",
-                    6: "#292D32",
+                    6: "#212121",
                     7: "#181B1F",
+                    8: "#171717",   //dark background
+                    // 8: "#1A1A1A",   //dark background
+                    9: "#FFFFFF",   //dark white text
+                    // 10: "#B4B4B4",   //dark light white text
+                    // 11: "#212121",   //dark chat page background
+                    // 12: "#171717",   //dark chat page user background with input
+                    // 13: "#444444",   //dark chat border
+                    // 14: "#0099FF",   //dark link color
+                    // 15: "#E5E5E5",   //dark line border
+                    // 16: "#232627",   //dark button hover background
+                    // 17: "#141718",   //dark button background
                 },
                 primary: {
                     1: "#0C018C",

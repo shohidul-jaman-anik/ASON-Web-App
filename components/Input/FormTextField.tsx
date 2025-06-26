@@ -1,35 +1,46 @@
 "use client";
-import { FC } from "react";
-import { Input, InputProps } from "@nextui-org/input";
+import { Input, InputProps } from "@nextui-org/react";
+import React, { FC } from "react";
 import { Controller, useFormContext } from "react-hook-form";
+interface DataModel {
+  inputProps?: InputProps;
+  name: string;
+  className?: string;
+}
 
-const FormTextField: FC<InputProps> = (props) => {
+const FormTextField: FC<DataModel> = ({ name, inputProps, className }) => {
   const {
     control,
     formState: { errors },
   } = useFormContext();
-  const name = props.name ?? "";
   const isError = errors?.[name]?.message ? true : false;
-  const errorMessage = errors?.[name]?.message
-    ? errors?.[name]?.message
-    : undefined;
+  const errorMessage = errors?.[name]?.message ? errors?.[name]?.message : "";
 
   return (
-    <Controller
-      name={name}
-      control={control}
-      render={({ field }) => (
-        <Input
-          aria-label={props.name}
-          errorMessage={errorMessage ? <>{errorMessage}</> : undefined}
-          classNames={{innerWrapper: 'pb-0'}}
-          isInvalid={isError}
-          {...field}
-          {...props}
-        />
-      )}
-    />
+    <div className={className}>
+      <Controller
+        name={name}
+        control={control}
+        render={({ field }) => (
+          <Input
+            variant="faded"
+            classNames={{
+              input: "!text-n-7 dark:!text-n-2",
+              label: "!text-n-7 dark:!text-n-2",
+            }}
+            size="sm"
+            aria-label={name}
+            labelPlacement="outside"
+            errorMessage={errorMessage == "" ? undefined : <>{errorMessage}</>}
+            isInvalid={isError}
+            {...field}
+            {...inputProps}
+          />
+        )}
+      />
+    </div>
   );
 };
 
 export default FormTextField;
+

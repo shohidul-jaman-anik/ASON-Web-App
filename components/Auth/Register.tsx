@@ -1,6 +1,9 @@
 import React, { useState } from 'react';
 import { X, Eye, EyeOff } from 'lucide-react';
 import { toast } from "react-hot-toast";
+import { useDispatch } from "react-redux";
+import { clearMessages } from "@/hooks/chat/controller";
+
 
 const RegisterModal = ({ isOpen, onClose }: { isOpen: boolean; onClose: () => void }) => {
   const [email, setEmail] = useState('');
@@ -8,7 +11,8 @@ const RegisterModal = ({ isOpen, onClose }: { isOpen: boolean; onClose: () => vo
   const [confirmPassword, setConfirmPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
-  const [loading,setLoading]= useState(false)
+  const [loading,setLoading]= useState(false);
+  const dispatch = useDispatch();
   
   const handleSubmit = async(e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -27,11 +31,13 @@ const RegisterModal = ({ isOpen, onClose }: { isOpen: boolean; onClose: () => vo
         body: JSON.stringify({ email, password ,confirmPassword}),
       });
       const data = await res.json();
-      console.log(data);
+      // console.log(data);
       if (!res.ok) {
-        toast.error(data.message);
-        return;
-      }
+      toast.error(data.error || 'Registration failed');
+      return;
+    }
+    dispatch(clearMessages());
+    toast.success(data?.message || 'Registration successful');
   
     }
     catch (error: any) {
@@ -49,12 +55,12 @@ const RegisterModal = ({ isOpen, onClose }: { isOpen: boolean; onClose: () => vo
 
   return (
     <div className="fixed inset-0 flex items-center justify-center p-4 bg-black bg-opacity-50">
-      <div className="relative w-full max-w-md p-6 bg-white rounded-lg">
-        <button onClick={onClose} className="absolute text-gray-500 right-4 top-4 hover:text-gray-700">
+      <div className="relative w-full max-w-md p-6 bg-white rounded-lg dark:!bg-n-8">
+        <button onClick={onClose} className="absolute text-gray-500 dark:text-n-2 right-4 top-4 hover:text-gray-700">
           <X size={20} />
         </button>
         
-        <h2 className="mb-6 text-2xl font-semibold">Register</h2>
+        <h2 className="mb-6 text-2xl font-semibold text-n-7 dark:text-n-2">Register</h2>
         
         <form onSubmit={handleSubmit} className="space-y-4">
           {/* <div>
@@ -71,27 +77,27 @@ const RegisterModal = ({ isOpen, onClose }: { isOpen: boolean; onClose: () => vo
           </div> */}
 
           <div>
-            <label className="block mb-1 text-sm font-medium text-gray-700">
+            <label className="block mb-1 text-sm font-medium text-gray-700 dark:text-n-2">
               Email <span className="text-red-500">*</span>
             </label>
             <input
               type="email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+              className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 dark:bg-n-8 dark:border-n-5 dark:focus:ring-n-2"
               required
             />
           </div>
           
           <div className="relative">
-            <label className="block mb-1 text-sm font-medium text-gray-700">
+            <label className="block mb-1 text-sm font-medium text-gray-700 dark:text-n-2">
               Password <span className="text-red-500">*</span>
             </label>
             <input
               type={showPassword ? 'text' : 'password'}
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              className="w-full px-3 py-2 border border-gray-300 text-black rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+              className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 dark:bg-n-8 dark:border-n-5 dark:focus:ring-n-2"
               required
             />
             <button
@@ -105,14 +111,14 @@ const RegisterModal = ({ isOpen, onClose }: { isOpen: boolean; onClose: () => vo
           </div>
           
           <div className="relative">
-            <label className="block mb-1 text-sm font-medium text-gray-700">
+            <label className="block mb-1 text-sm font-medium text-gray-700 dark:text-n-2">
               Confirm Password <span className="text-red-500">*</span>
             </label>
             <input
               type={showConfirmPassword ? 'text' : 'password'}
               value={confirmPassword}
               onChange={(e) => setConfirmPassword(e.target.value)}
-              className="w-full px-3 py-2 border border-gray-300 text-black rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+              className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 dark:bg-n-8 dark:border-n-5 dark:focus:ring-n-2"
               required
             />
             <button
@@ -130,7 +136,7 @@ const RegisterModal = ({ isOpen, onClose }: { isOpen: boolean; onClose: () => vo
           <button
             type="submit"
             disabled={loading}
-            className="w-full px-4 py-2 mt-12 mb-4 text-white transition-colors bg-black rounded-md hover:bg-gray-800"
+            className="w-full px-4 py-2 mt-12 mb-4 text-white transition-colors bg-black hover:bg-n-6 rounded-md"
           >
             {loading ? 'LOADING' : 'REGISTER'}
           </button>

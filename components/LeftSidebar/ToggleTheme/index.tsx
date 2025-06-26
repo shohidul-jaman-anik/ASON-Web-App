@@ -23,8 +23,9 @@ const ToggleTheme = ({ visible }: ToggleThemeProps) => {
         },
     ];
 
+    // 
     return (
-        <div className="absolute left-4 bottom-4.5">
+        <div className="">
             {items.map((item, index) => (
                 <button
                     className={`items-center h-12 px-3 ${

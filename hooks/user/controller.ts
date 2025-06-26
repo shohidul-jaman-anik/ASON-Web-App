@@ -10,7 +10,7 @@ const userInitialState: UseStatusType = {
         profile: "",
         isProfileComplete: false,
         plan: "",
-        paymentStatus: "",
+        paymentStatus: undefined,
         createdAt: "",
         updatedAt: "",
         __v: 0,

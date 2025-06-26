@@ -36,23 +36,37 @@ const ContactPage = () => {
   );
 
   return (
-    <Layout>
-      <h1 className=" text-foreground text-4xl text-center py-10 font-bold">
-        Send us a message
+    <div>
+      <Layout>
+      <div>
+      <h1 className=" !text-n-7 dark:!text-n-9 text-4xl md:text-2xl text-center py-10 font-bold">
+      Send Us A Message
       </h1>
       <FormProvider {...formMethods}>
         <form onSubmit={submitForm} className="flex gap-12 px-8">
           <div className="flex-[2] flex flex-col gap-5 max-w-xl mx-auto">
-            <FormTextarea
+            {/* <FormTextarea
               name="message"
-            />
-            <Button color="secondary" style={{background: "black"}} className="mt-4" size="lg" type="submit">
+            /> */}
+            <FormTextarea
+                  name="message"
+                  inputProps={{
+                    label: "Enter Message",
+                    labelPlacement: "inside",
+                    size: "lg",
+                    minRows:14,
+                    maxRows:14
+                  }}
+                />
+            <Button color="secondary" style={{background: "black"}} className="mt-4 bg-black hover:opacity-75 text-n-2 px-4 md:grow" size="lg" type="submit">
             Submit
             </Button>
           </div>
         </form>
       </FormProvider>
+      </div>
     </Layout>
+    </div>
   );
 };
 

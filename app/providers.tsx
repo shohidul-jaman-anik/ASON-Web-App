@@ -5,7 +5,9 @@ import { Toaster, resolveValue } from "react-hot-toast";
 import { Provider } from "react-redux";
 import { store } from "@/hooks/store";
 import ModalLander from "@/components/Modal/lander";
-import { SessionProvider } from "next-auth/react"
+import { SessionProvider } from "next-auth/react";
+import ModelsGroup from "@/components/model";
+import { ThemeProvider } from "next-themes";
 
 export function Providers({ children }: { children: React.ReactNode }) {
   return (
@@ -17,18 +19,25 @@ export function Providers({ children }: { children: React.ReactNode }) {
       />
       <Provider store={store}>
         <NextUIProvider>
+        <ThemeProvider enableSystem={true} attribute="class">
+        <Toaster
+  position="top-center"
+  reverseOrder={false}
+/>
           <ModalLander />
+          <ModelsGroup />
           {children}
+          </ThemeProvider>
         </NextUIProvider>
       </Provider>
 
-      <Toaster
+      {/* <Toaster
         containerStyle={{
-          bottom: 40,
+          top: 40,
           left: 20,
           right: 20,
         }}
-        position="bottom-center"
+        position="top-center"
         gutter={10}
         toastOptions={{
           duration: 3000,
@@ -45,7 +54,7 @@ export function Providers({ children }: { children: React.ReactNode }) {
             {resolveValue(t.message, t)}
           </div>
         )}
-      </Toaster>
+      </Toaster> */}
     </SessionProvider>
   );
 }

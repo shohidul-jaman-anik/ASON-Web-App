@@ -23,7 +23,7 @@ const Menu = ({ buttons, value, setValue }: MenuProps) => {
                         ? `!text-color-5 hover:!border-color-5 ${
                               value === button ? "!border-color-5" : ""
                           }`
-                        : `text-n-4 ${
+                        : `text-n-4 dark:text-n-2/75 ${
                               value === button
                                   ? "!border-n-7 text-n-7 dark:!border-n-2 dark:text-n-2"
                                   : ""
@@ -35,7 +35,7 @@ const Menu = ({ buttons, value, setValue }: MenuProps) => {
                     className={`mr-3 transition-colors ${
                         button.id === "delete-account"
                             ? `!fill-color-5`
-                            : `fill-n-4 ${
+                            : `fill-n-4 dark:fill-n-2/75 ${
                                   value === button
                                       ? "fill-n-7 dark:fill-n-2"
                                       : ""

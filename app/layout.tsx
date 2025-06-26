@@ -2,11 +2,13 @@ import "./globals.css";
 import "react-tooltip/dist/react-tooltip.css";
 import { Archivo, Inter, Source_Code_Pro } from "next/font/google";
 import { Providers } from "./providers";
-import favicon from "../public/favicon.png";
+// import favicon from "/public/favicon.ico";
 import "swiper/css/navigation";
 import "swiper/css/pagination";
 import "swiper/css/zoom";
 import "swiper/css";
+import ClientQueryProvider from "providers/QueryClientProvider";
+
 
 const archivo = Archivo({
   weight: ["400", "600"],
@@ -30,10 +32,10 @@ const sourceCodePro = Source_Code_Pro({
 });
 
 export const metadata = {
-  title: "ASON",
+  title: "Ason AI",
   description: "ASON - AI TOOL",
   icons: {
-    icon: favicon.src,
+    icon: "/favicon.png",
   },
 };
 
@@ -42,6 +44,7 @@ export default function RootLayout({
 }: {
   children: React.ReactNode;
 }) {
+
   return (
     <html lang="en">
       <head>
@@ -50,14 +53,14 @@ export default function RootLayout({
           content="ASON - AI TOOL"
         />
         <meta name="product-name" content="ASON - AI TOOL" />
-        <link rel="shortcut icon" href={favicon.src} type="image/x-icon" />
+        <link rel="shortcut icon" href="/favicon.png" type="image/x-icon" />
         {/* Twitter Card data */}
         <meta name="twitter:card" content="summary" />
         <meta name="twitter:site" content="@ui8" />
         <meta name="twitter:title" content="ASON " />
         <meta
           name="twitter:description"
-          content="Figma UI kit designed to enhance the functionality of ChatGPT"
+          content="Real-Time AI"
         />
         <meta name="twitter:creator" content="@ui8" />
         <meta name="twitter:image" content="%PUBLIC_URL%/twitter-card.png" />
@@ -71,7 +74,7 @@ export default function RootLayout({
         <meta property="og:image" content="%PUBLIC_URL%/fb-og-image.png" />
         <meta
           property="og:description"
-          content="Figma UI kit designed to enhance the functionality of ChatGPT"
+          content="Real-Time AI"
         />
         <meta property="og:site_name" content="ASON " />
         <meta property="fb:admins" content="132951670226590" />
@@ -87,7 +90,7 @@ export default function RootLayout({
         />
         <meta
           property="og:description"
-          content="Figma UI kit designed to enhance the functionality of ChatGPT"
+          content="Real-Time AI"
         />
         {/* Open Graph data for Pinterest */}
         <meta property="og:title" content="ASON " />
@@ -101,13 +104,15 @@ export default function RootLayout({
         />
         <meta
           property="og:description"
-          content="Figma UI kit designed to enhance the functionality of ChatGPT"
+          content="Real-Time AI"
         />
       </head>
       <body
-        className={`${archivo.variable} ${inter.variable} ${sourceCodePro.variable} bg-n-2 font-sans text-body-2 antialiased text-n-7 dark:bg-n-7 dark:text-n-1`}
+        className={`${archivo.variable} ${inter.variable} ${sourceCodePro.variable} font-sans text-body-2 antialiased bg-n-2 text-n-7 dark:bg-n-8 dark:text-n-9`}
       >
-        <Providers>{children}</Providers>
+        <ClientQueryProvider>
+          <Providers>{children}</Providers>
+        </ClientQueryProvider>
       </body>
     </html>
   );

@@ -25,7 +25,7 @@ const Chart = ({ className, items }: ChartProps) => {
 
     return (
         <div className={className}>
-            <div className="h-80 md:h-64">
+            <div className="h-80 w-full md:h-64">
                 <ResponsiveContainer width="100%" height="100%">
                     <ComposedChart
                         width={500}

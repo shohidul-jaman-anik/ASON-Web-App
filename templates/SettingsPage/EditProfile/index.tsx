@@ -20,7 +20,7 @@ const EditProfile = ({ handleUpdate }: EditProfileProps) => {
         role: "",
         isProfileComplete: false,
         plan: "",
-        paymentStatus: "",
+        paymentStatus: undefined,
         createdAt: "",
         updatedAt: "",
         __v: 0,
@@ -76,7 +76,7 @@ const EditProfile = ({ handleUpdate }: EditProfileProps) => {
                 label="Name"
                 placeholder="Username"
                 icon="profile"
-                value={userForm.username}
+                value={userForm.username || ""} 
                 onChange={(e: any) => setUserForm({...userForm, username: e.target.value})}
                 required
                 optional
@@ -87,7 +87,7 @@ const EditProfile = ({ handleUpdate }: EditProfileProps) => {
                 placeholder="Location"
                 icon="map"
                 // value={location}
-                value={userForm.location}
+                value={userForm.location || ""}
                 onChange={(e: any) => setUserForm({...userForm, location: e.target.value})}
                 required
                 optional
@@ -97,7 +97,7 @@ const EditProfile = ({ handleUpdate }: EditProfileProps) => {
                 label="Bio"
                 placeholder="I.g. What is Synapse UI kit"
                 note="Enter each message in a new line."
-                value={userForm.description}
+                value={userForm.description || ""}
                 onChange={(e: any) => setUserForm({...userForm, description: e.target.value})}
                 textarea
                 required

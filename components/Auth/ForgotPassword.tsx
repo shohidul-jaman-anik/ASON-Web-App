@@ -35,7 +35,7 @@ const ForgotPassword = ({}: ForgotPasswordProps) => {
 
     return (
         <form action="" onSubmit={handleSubmit}>
-            <div className="mb-8 text-center text-h3">
+            <div className="mb-8 md:mb-5 text-center text-h3 md:!text-2xl">
           Forot your password?
         </div>
             <Field
@@ -48,7 +48,7 @@ const ForgotPassword = ({}: ForgotPasswordProps) => {
             />
            
             <button 
-            className="w-full px-4 py-2 text-white transition-colors bg-black rounded-md hover:bg-gray-800 items-center justify-center disabled:opacity-50 text-center flex"
+            className="w-full px-4 py-2 text-white transition-colors bg-black rounded-md hover:bg-n-8/75 items-center justify-center disabled:opacity-50 text-center flex"
             disabled={loading}
             type="submit">
                 {loading ? <Loading /> : "Send OTP"}

@@ -25,6 +25,7 @@ declare module "next-auth" {
 }
 
 const handler = NextAuth({
+  debug: true,
   providers: [
     CredentialsProvider({
       name: "Credentials",
@@ -48,6 +49,7 @@ const handler = NextAuth({
         }
 
         const user = await res.json();
+        // console.log(user)
 
         if (user) {
           // Ensure the returned user has the token property

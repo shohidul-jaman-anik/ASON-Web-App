@@ -20,7 +20,7 @@ export const pageContent = {
         "<p>You may not copy, modify, distribute, sell, or lease any part of our platform or services without our prior written permission.</p>",
         "<h3>Prohibited Conduct</h3>",
         "<p>You agree not to use our platform for any unlawful or prohibited purpose, including but not limited to:</p>",
-        "<ul><li>Uploading or posting content that is defamatory, obscene, pornographic, or otherwise offensive</li><li>Harassing, threatening, or intimidating other users</li><li>Impersonating any person or entity or falsely stating or misrepresenting your affiliation with a person or entity</li><li> Interfering with or disrupting the integrity or performance of our platform or services</li><li>Attempting to gain unauthorized access to our systems or networks</li></ul>",
+        "<ul><li>Uploading or posting content that is defamatory, obscene, pornographic, or otherwise offensive</li><li>Harassing, threatening, or intimidating other users</li><li>Impersonating someone or misrepresenting your affiliation with a person or entity.</li><li> Interfering with or disrupting the integrity or performance of our platform or services</li><li>Attempting to gain unauthorized access to our systems or networks</li></ul>",
         "<h3>Disclaimer of Warranties</h3>",
         "<p>Our platform and services are provided on an 'as is' and 'as available' basis. We do not warrant that our platform will be uninterrupted, timely, secure, or error-free.</p>",
         "<p>We disclaim all warranties, express or implied, including but not limited to the implied warranties of merchantability, fitness for a particular purpose, and non-infringement.</p>",

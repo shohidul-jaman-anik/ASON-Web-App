@@ -4,4 +4,8 @@ export type modelStatus = {
   data: any;
 };
 
-export type modelStatusType = "close" | "notification";
+export type modelStatusType = 
+"close" | 
+"notification" | 
+"create-model" |
+"invite-friends";
