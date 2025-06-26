@@ -51,8 +51,11 @@ const Layout = ({ children }: LayoutProps) => {
     if (!session) {
       store.dispatch(changeChat("Llama-3.3-70B"));
       localStorage.setItem("currChat", "Llama-3.3-70B");
+    } else{
+      store.dispatch(changeChat(`${currChat}`));
+      localStorage.setItem("currChat", `${currChat}`);
     }
-  }, [session]);
+  }, [session, currChat]);
 
   return (
     <div

@@ -90,7 +90,7 @@ const AdminModels = () => {
               >
                 <div>
                   <p className="capitalize text-n-7 dark:text-n-2">
-                  {model?.delete}
+                  {model?.nickName || model?.title}
                   </p>
                 </div>
                 <div className="flex items-center gap-4">
